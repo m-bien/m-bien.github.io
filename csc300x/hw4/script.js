@@ -17,9 +17,8 @@ function selectChoice(e) {
 // --- start game ---
 function playRound() {
 
-    computerImage.classList.remove("tie");
-    computerImage.classList.remove("win");
-    computerImage.classList.remove("lose");
+    // remove previous round border
+    computerImage.classList.remove("tie", "win", "lose");
 
     // set 3 second delay and shuffle images
     setTimeout(determineWinner, 3000);
@@ -41,50 +40,47 @@ function determineWinner() {
     const resultText = document.getElementById("result");
     const playerChoice = document.querySelector(".selected").id;
 
-    // compare player and computer choices
+    // compare player choice
     if (playerChoice === "rock") {
         if (computerResult === 0) {
             resultText.innerText = "Tie.";
+            computerImage.classList.add("tie");
         } else if (computerResult === 1) {
             resultText.innerText = "You lost.";
-            document.getElementById("computer-result").classList.add("lose");
+            computerImage.classList.add("lose");
+            keepScore("lose");
         } else {
             resultText.innerText = "You win!";
-            document.getElementById("computer-result").classList.add("win");
+            computerImage.classList.add("win");
+            keepScore("win");
         }
     } else if (playerChoice === "paper") {
         if (computerResult === 0) {
             resultText.innerText = "You win!";
-            document.getElementById("computer-result").classList.add("win");
+            computerImage.classList.add("win");
+            keepScore("win");
         } else if (computerResult === 1) {
             resultText.innerText = "Tie.";
+            computerImage.classList.add("tie");
         } else {
             resultText.innerText = "You lost.";
-            document.getElementById("computer-result").classList.add("lose");
+            computerImage.classList.add("lose");
+            keepScore("lose");
         }
+    // compare computer choice    
     } else {
         if (computerResult === 0) {
             resultText.innerText = "You lost.";
-            document.getElementById("computer-result").classList.add("lose");
+            computerImage.classList.add("lose");
+            keepScore("lose");
         } else if (computerResult === 1) {
             resultText.innerText = "You win!";
-            document.getElementById("computer-result").classList.add("win");
+            computerImage.classList.add("win");
+            keepScore("win");
         } else {
             resultText.innerText = "Tie.";
+            computerImage.classList.add("tie");
         }
-    }
-
-    // add border to result
-    if (computerResult === 0) {
-        computerImage.classList.add("tie");
-        computerImage.classList.remove("win");
-        computerImage.classList.remove("lose");
-    } else if (computerResult === 1) {
-        computerImage.classList.add("lose");
-        computerImage.classList.remove("win");
-    } else {
-        computerImage.classList.add("win");
-        computerImage.classList.remove("lose");
     }
 }
 
@@ -96,20 +92,16 @@ function shuffleImages() {
     imageToShuffle++;
 }
 
-// --- keep score (not working) ---
+// --- keep score ---
 let playerScore = 0;
 let computerScore = 0;
 
 function keepScore(resultText) {
     if (resultText === 'win') {
         playerScore++;
-    } else {
+    } else if (resultText === 'lose') {
         computerScore++;
     } 
     document.getElementById("playerScore").textContent = playerScore;
     document.getElementById("computerScore").textContent = computerScore;
 }
-
-// rip it's not working! yay!
-
-
