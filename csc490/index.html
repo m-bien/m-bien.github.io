@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--====== METADATA =====-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - UNCG EV</title>
+    <link rel="icon" href="assets\favicon.png">
+
+    <!--- Meta SEO -->
+    <meta content="UNCG's EV" property="og:title" />
+    <meta content="#" property="og:url" />
+    <meta content="An EV charger locater for UNCG campus" property="og:description" />
+
+    <!-- Google Fonts & Styles -->
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@700' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@500' rel='stylesheet'>
+    <link rel="stylesheet" href="css\style.css">
+    <link rel="stylesheet" href="css\login.css">
+
+    <!-- Scripts -->
+    <script src='js/index.js' defer></script>
+    <link rel="icon" href="">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script type="text/javascript" src="js/login.js"></script>
+</head>
+
+<!--===== PAGE CONTENT =====-->
+
+<body>
+
+    <!--- Header --->
+    <header>
+        <div class="container"><a href="index.html"><img style="width:200px" src="assets/uncg_hrzntl-svg.png"></a></div>
+        <hr class="gray">
+        <div class="container">
+            <h2><a class="white" href="index.html">UNCG EV</a></h2>
+        </div>
+    </header>
+
+    <!--- Navbar -->
+    <nav>
+        <ul>
+            <li><a href="#">WELCOME</a></li>
+            <li class="right"><a href="admin.html">ADMIN</a></li>
+        </ul>
+    </nav>
+
+    <!--- Page Content --->
+    <section class="white-container">
+        <h2>LOGIN TO YOUR ACCOUNT</h2>
+        <hr class="yellow">
+
+        <form id="emailForm" onsubmit="return validateLogin(event)" autocomplete="off">
+            <input type="email" id="email" class="form-control" placeholder="UNCG Email" required>
+            <input type="password" id="password" class="form-control" placeholder="Password" required>
+            <br>
+            <button type="submit">Login</button>
+            <p id="errorMessage" style="color: red; display: none;"></p>
+        </form>
+        <p>Don't have an account? <a href="signup.html"><u>Sign up</u></a></p>
+        <p>Login <a href="home.html"><u>(Demo)</u></a></p>
+    </section>
+
+    <!--- Footer --->
+    <footer>
+        <p>&copy; UNCG EV 2025</p>
+    </footer>
+</body>
+
+</html>

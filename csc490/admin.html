@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--====== METADATA =====-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - UNCG EV</title>
+    <link rel="icon" href="assets\favicon.png">
+
+    <!--- Meta SEO -->
+    <meta content="UNCG's EV" property="og:title" />
+    <meta content="#" property="og:url" />
+    <meta content="An EV charger locater for UNCG campus" property="og:description" />
+
+    <!-- Google Fonts & Styles -->
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@700' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@500' rel='stylesheet'>
+    <link rel="stylesheet" href="css\style.css">
+    <link rel="stylesheet" href="css\admin.css">
+    <!-- icons not working atm
+    <script src="https://kit.fontawesome.com/33446cb455.js" crossorigin="anonymous"></script>
+    -->
+    
+    <!-- Scripts -->
+    <script src='js/index.js' defer></script>
+    <link rel="icon" href="">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Add Chart.js CDN -->
+    <script src="js/admin-dashboard.js" defer></script>
+</head>
+
+<!--===== PAGE CONTENT =====-->
+
+<body>
+     <!--- Header --->
+     <header>
+        <div class="container"><a href="index.html"><img style="width:200px" src="assets/uncg_hrzntl-svg.png"></a></div>
+        <hr class="gray">
+        <div class="container">
+            <h2><a class="white" href="index.html">UNCG EV</a></h2>
+        </div>
+    </header>
+
+    <!--- Navbar -->
+    <nav>
+        <ul>
+            <li><a href="admin.html">HOME</a></li>
+            <li><a href="admin-chargers.html">CHARGERS</a></li>
+            <li><a href="#">RESERVATIONS</a></li>
+            <li><a href="admin-maintenance.html">MAINTENANCE</a></li>
+            <li class="right"><a href="index.html">LOGOUT</a></li>
+        </ul>
+    </nav>
+
+    <!--- Page Content --->
+    <section class="white-container" style="text-align:center">
+        <h2>ADMIN DASHBOARD</h2>
+        <hr class="yellow">
+    
+        <div class="dashboard-cards">
+            <div class="card">
+                <p id="activeChargersCount">Loading...</p>
+                <p>Active Chargers</p><br>
+                <i class="fas fa-charging-station fa-xs" style="color: #0f2044;"></i>            
+            </div>
+            <div class="card">
+                <h3>25</h3>
+                <p>Upcoming Reservations</p><br>
+                <i class="fas fa-calendar-alt" style="color: #0f2044;"></i>
+            </div>
+            <div class="card">
+                <p id="reportedIssuesCount">Loading...</p>
+                <p>Reported Issues</p><br>
+                <i class="fas fa-exclamation-triangle" style="color: #0f2044;"></i>
+
+            </div>
+            <div class="card">
+                <p id="openTicketsCount">Loading...</p>
+                <p>Open Tickets</p><br>
+                <i class="fas fa-ticket-alt" style="color: #0f2044;"></i>
+            </div>
+            <div class="card">
+                <h3>150</h3>
+                <p>Registered Users</p><br>
+                <i class="fas fa-users" style="color: #0f2044;"></i>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Maintenance Report Status</h3>
+            <canvas id="maintenanceStatusChart"></canvas>
+        </div>
+    </section>
+
+    <!--- Footer --->
+    <footer>
+        <p>&copy; UNCG EV 2025</p>
+    </footer>
+</body>
+
+</html>
