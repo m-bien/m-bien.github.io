@@ -34,8 +34,7 @@ button {
 
 button:hover {
     background-color: #2b3137;
-    color: white;
-    border: 1.5px solid #2b3137;
+    color: white;    
 }
 
 footer {
